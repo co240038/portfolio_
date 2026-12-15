@@ -2,8 +2,93 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceef2;
+  --color-ink-200: #d5d9e2;
+  --color-ink-300: #b0b8c9;
+  --color-ink-400: #8593ad;
+  --color-ink-500: #66748f;
+  --color-ink-600: #515c74;
+  --color-ink-700: #434c60;
+  --color-ink-800: #3a4151;
+  --color-ink-900: #333945;
+  --color-ink-950: #0b0d12;
+
+  --color-accent-50: #eef4ff;
+  --color-accent-100: #dfe9ff;
+  --color-accent-200: #c5d6fe;
+  --color-accent-300: #a1bafd;
+  --color-accent-400: #7b93fa;
+  --color-accent-500: #5f6ef0;
+  --color-accent-600: #4a4fe1;
+  --color-accent-700: #3d3fc1;
+  --color-accent-800: #34379c;
+  --color-accent-900: #2f357b;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.9s ease both;
+  --animate-monitor-on: monitor-on 0.5s ease-out both;
+  --animate-led-pulse: led-pulse 2.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes monitor-on {
+    from { opacity: 0; transform: scaleY(0.02) scaleX(0.7); filter: brightness(3); }
+    60%  { opacity: 1; filter: brightness(1.6); }
+    to   { opacity: 1; transform: scaleY(1) scaleX(1); filter: brightness(1); }
+  }
+  @keyframes led-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-200);
+  color: var(--color-ink-950);
+}
+
+/* Visible, consistent focus states */
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Monitor screen: subtle scanline texture */
+.screen-texture {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

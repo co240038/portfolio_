@@ -12,22 +12,22 @@ const links = [
 
 export default function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-800">
-      <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+    <div className="flex min-h-screen flex-col bg-white text-ink-800">
+      <header className="sticky top-0 z-10 border-b border-ink-200/70 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <NavLink to="/" className="text-lg font-bold tracking-tight text-slate-900">
+          <NavLink to="/" className="font-display text-lg font-bold tracking-tight text-ink-900">
             {site.name}
           </NavLink>
           <nav className="flex items-center gap-5 text-sm">
             {links.map(l => (
               <NavLink key={l.to} to={l.to} end={l.end}
                 className={({ isActive }) =>
-                  isActive ? 'font-medium text-blue-700' : 'text-slate-600 hover:text-slate-900'}>
+                  isActive ? 'font-medium text-accent-600' : 'text-ink-600 hover:text-ink-900'}>
                 {l.label}
               </NavLink>
             ))}
             <a href={site.github} target="_blank" rel="noreferrer"
-              className="text-slate-500 hover:text-slate-900" aria-label="GitHub">
+              className="text-ink-500 hover:text-ink-900" aria-label="GitHub">
               <GithubIcon className="h-5 w-5" />
             </a>
           </nav>
@@ -38,12 +38,12 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 py-8">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 text-sm text-slate-500">
+      <footer className="border-t border-ink-200 py-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 text-sm text-ink-500">
           <div className="flex gap-4">
-            <a href={site.github} target="_blank" rel="noreferrer" className="hover:text-slate-900"><GithubIcon className="h-5 w-5" /></a>
-            {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer" className="hover:text-slate-900"><LinkedinIcon className="h-5 w-5" /></a>}
-            <a href={`mailto:${site.email}`} className="hover:text-slate-900"><MailIcon className="h-5 w-5" /></a>
+            <a href={site.github} target="_blank" rel="noreferrer" className="hover:text-ink-900"><GithubIcon className="h-5 w-5" /></a>
+            {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer" className="hover:text-ink-900"><LinkedinIcon className="h-5 w-5" /></a>}
+            <a href={`mailto:${site.email}`} className="hover:text-ink-900"><MailIcon className="h-5 w-5" /></a>
           </div>
           <p>© {new Date().getFullYear()} {site.name} · Built with React + Vite</p>
         </div>
